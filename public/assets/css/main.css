@@ -1,0 +1,369 @@
+/* ==========================================
+   AI Suite Pro - Main CSS
+   ========================================== */
+
+:root {
+    --aisp-primary: #6366f1;
+    --aisp-primary-dark: #4f46e5;
+    --aisp-primary-light: #818cf8;
+    --aisp-secondary: #8b5cf6;
+    --aisp-success: #10b981;
+    --aisp-error: #ef4444;
+    --aisp-warning: #f59e0b;
+    --aisp-text: #1f2937;
+    --aisp-text-light: #6b7280;
+    --aisp-text-muted: #9ca3af;
+    --aisp-border: #e5e7eb;
+    --aisp-bg: #f9fafb;
+    --aisp-bg-dark: #f3f4f6;
+    --aisp-white: #ffffff;
+    --aisp-radius: 12px;
+    --aisp-radius-sm: 8px;
+    --aisp-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --aisp-shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+    --aisp-shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+    --aisp-transition: all 0.2s ease;
+    --aisp-font: 'Vazirmatn', Tahoma, sans-serif;
+}
+
+/* ---- Reset ---- */
+.aisp-chatbot-wrapper *,
+.aisp-upgrade-wrapper *,
+.aisp-auth-wrapper * {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Upgrade Wrapper ---- */
+.aisp-upgrade-wrapper {
+    font-family: var(--aisp-font);
+    direction: rtl;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* ---- Upgrade Header ---- */
+.aisp-upgrade-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.aisp-upgrade-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--aisp-primary), var(--aisp-secondary));
+    color: white;
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    animation: aisp-pulse-badge 2s infinite;
+}
+
+@keyframes aisp-pulse-badge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.4); }
+    50%       { box-shadow: 0 0 0 8px rgba(99,102,241,0); }
+}
+
+.aisp-upgrade-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--aisp-text);
+    margin: 0 0 0.75rem;
+    line-height: 1.3;
+}
+
+.aisp-upgrade-subtitle {
+    font-size: 1.05rem;
+    color: var(--aisp-text-light);
+    margin: 0;
+}
+
+/* ---- Preview ---- */
+.aisp-upgrade-preview {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    border-radius: var(--aisp-radius);
+    overflow: hidden;
+    border: 1px solid var(--aisp-border);
+    background: var(--aisp-white);
+    box-shadow: var(--aisp-shadow-lg);
+}
+
+.aisp-preview-chat {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    filter: blur(2px);
+    pointer-events: none;
+    user-select: none;
+}
+
+.aisp-preview-msg { display: flex; align-items: flex-end; gap: 0.5rem; }
+.aisp-preview-msg.user { flex-direction: row-reverse; }
+
+.aisp-preview-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--aisp-primary), var(--aisp-secondary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.aisp-preview-bubble {
+    background: var(--aisp-bg);
+    padding: 0.75rem 1rem;
+    border-radius: var(--aisp-radius);
+    font-size: 0.875rem;
+    max-width: 70%;
+}
+
+.aisp-preview-msg.user .aisp-preview-bubble {
+    background: linear-gradient(135deg, var(--aisp-primary), var(--aisp-secondary));
+    color: white;
+}
+
+.aisp-preview-blur {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.95) 50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1.5rem;
+}
+
+.aisp-preview-lock {
+    text-align: center;
+}
+
+.aisp-lock-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.aisp-preview-lock p {
+    font-size: 0.9rem;
+    color: var(--aisp-text-light);
+    margin: 0;
+}
+
+/* ---- Plans Grid ---- */
+.aisp-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: start;
+}
+
+.aisp-plan-card {
+    background: var(--aisp-white);
+    border: 2px solid var(--aisp-border);
+    border-radius: calc(var(--aisp-radius) * 1.5);
+    padding: 1.75rem;
+    position: relative;
+    transition: var(--aisp-transition);
+}
+
+.aisp-plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--aisp-shadow-lg);
+    border-color: var(--plan-color, var(--aisp-primary));
+}
+
+.aisp-plan-card.popular {
+    border-color: var(--plan-color, var(--aisp-primary));
+    box-shadow: 0 0 0 1px var(--plan-color, var(--aisp-primary)),
+                var(--aisp-shadow-lg);
+}
+
+.aisp-plan-popular-badge {
+    position: absolute;
+    top: -14px;
+    right: 50%;
+    transform: translateX(50%);
+    background: var(--plan-color, var(--aisp-primary));
+    color: white;
+    padding: 4px 16px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.aisp-plan-card-header {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.aisp-plan-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 0.75rem;
+}
+
+.aisp-plan-card-header h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    color: var(--aisp-text);
+}
+
+.aisp-plan-credits {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+}
+
+.aisp-plan-credits strong {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--plan-color, var(--aisp-primary));
+}
+
+.aisp-plan-credits span {
+    font-size: 0.85rem;
+    color: var(--aisp-text-light);
+}
+
+.aisp-plan-price {
+    text-align: center;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--aisp-border);
+    border-bottom: 1px solid var(--aisp-border);
+    margin-bottom: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--aisp-text);
+}
+
+.aisp-plan-features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.aisp-plan-features-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    padding: 4px 0;
+}
+
+.aisp-plan-features-list li.has { color: var(--aisp-text); }
+.aisp-plan-features-list li.not { color: var(--aisp-text-muted); text-decoration: line-through; }
+
+.aisp-plan-features-list li:first-child { color: var(--aisp-success); font-weight: 600; }
+
+.aisp-plan-buy-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.875rem;
+    border-radius: var(--aisp-radius);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--aisp-transition);
+    font-family: var(--aisp-font);
+}
+
+.aisp-plan-buy-btn.primary {
+    background: linear-gradient(135deg, var(--aisp-primary), var(--aisp-secondary));
+    color: white;
+    border: none;
+}
+
+.aisp-plan-buy-btn.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+    color: white;
+}
+
+.aisp-plan-buy-btn.outline {
+    border: 2px solid var(--plan-color, var(--aisp-primary));
+    color: var(--plan-color, var(--aisp-primary));
+    background: transparent;
+}
+
+.aisp-plan-buy-btn.outline:hover {
+    background: rgba(99,102,241,0.08);
+    color: var(--plan-color, var(--aisp-primary));
+}
+
+/* ---- Upgrade Footer ---- */
+.aisp-upgrade-footer { text-align: center; }
+
+.aisp-guarantee-items {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.aisp-guarantee-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--aisp-text-light);
+    font-size: 0.875rem;
+}
+
+.aisp-guarantee-item span { font-size: 1.25rem; }
+
+/* ---- Disabled ---- */
+.aisp-disabled {
+    text-align: center;
+    padding: 2rem;
+    color: var(--aisp-text-light);
+    background: var(--aisp-bg);
+    border-radius: var(--aisp-radius);
+    border: 1px dashed var(--aisp-border);
+}
+
+/* ---- Shake Animation ---- */
+@keyframes aisp-shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-6px); }
+    75%       { transform: translateX(6px); }
+}
+
+.aisp-shake { animation: aisp-shake 0.4s ease; }
+
+/* ---- Success Animation ---- */
+@keyframes aisp-success-glow {
+    0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+    100% { box-shadow: 0 0 0 20px rgba(16,185,129,0); }
+}
+
+.aisp-success-animation {
+    animation: aisp-success-glow 0.6s ease;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .aisp-upgrade-title { font-size: 1.5rem; }
+    .aisp-plans-grid { grid-template-columns: 1fr; }
+    .aisp-guarantee-items { gap: 1rem; }
+}
